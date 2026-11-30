@@ -24,7 +24,7 @@ npx degit https://github.com/carbon-design-system/carbon-react-router-starter#v1
 npx degit https://github.com/carbon-design-system/carbon-react-router-starter#v1.0.3 new-folder
 ```
 
-The rest of the steps below apply to both versions, except where they mention TypeScript.
+The rest of the steps below apply to both versions, except where they mention TypeScript. To move an existing v1 project to v2, see [Migrating from v1 to v2](./docs/migrating-from-v1.md).
 
 ## Get started
 
