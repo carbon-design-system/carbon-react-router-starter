@@ -23,38 +23,38 @@ import globals from 'globals';
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 /* added eslint-config-prettier to turn off conflicting rules April 15th 2025 */
 import eslintConfigPrettier from 'eslint-config-prettier/flat';
+/* replaced split @typescript-eslint/eslint-plugin + @typescript-eslint/parser with unified typescript-eslint */
+import tseslint from 'typescript-eslint';
+
+const tsFiles = ['**/*.{ts,tsx}'];
 
 export default [
   { ignores: ['dist', 'vite.config.js', 'node_modules/**'] },
   {
-    files: ['**/*.{js,mjs,cjs,jsx}'],
+    files: ['**/*.{js,mjs,cjs}'],
     ignores: ['dist', 'vite.config.js'],
     languageOptions: {
-      /* added (globals.node) - for server side elements */
-      globals: { ...globals.browser, ...globals.node, ...globals.jest },
+      /* added (globals.node) - for server side and script elements */
+      globals: { ...globals.browser, ...globals.node },
       ecmaVersion: 'latest', // Support all modern ECMAScript features
       parserOptions: {
-        ecmaFeatures: { jsx: true },
         sourceType: 'module',
       },
     },
     settings: {
-      react: {
-        version: 'detect',
-      },
       'import-x/resolver': {
-        node: {
-          extensions: ['.js', '.jsx'],
-        },
+        typescript: true,
+        node: true,
       },
       'import-x/ignore': ['node_modules'],
       'import-x/parsers': {
-        espree: ['.js', '.cjs', '.mjs', '.jsx'],
+        espree: ['.js', '.cjs', '.mjs'],
       },
       'import-x/internal-regex': '^(@carbon|react)',
     },
   },
   importPlugin.flatConfigs.recommended,
+  importPlugin.flatConfigs.typescript,
   /* added (eslint-plugin-react) - popular recommended config March 24th 2025 */
   pluginReact.configs.flat['jsx-runtime'],
   pluginReactHooks.configs.flat.recommended,
@@ -70,6 +70,9 @@ export default [
       ...pluginJs.configs.recommended.rules,
       /* import named is off because @carbon/react uses default exports in some components April 10th 2025 */
       'import-x/named': 'off',
+      /* import-x/unambiguous - ensures every file is unambiguously an ES module (has import/export).
+         Works alongside "moduleDetection": "force" in tsconfig.json as a belt-and-braces approach. */
+      'import-x/unambiguous': 'error',
       /* no-unused-vars - ignore pattern for React component usage */
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
@@ -84,10 +87,56 @@ export default [
       'no-console': 'error',
     },
   },
+  /* TypeScript - typed linting (#769). Placed after the shared rules so typescript-eslint can turn off
+     core rules that TypeScript already covers (no-undef, no-unused-vars, ...). */
+  ...tseslint.configs.recommendedTypeChecked.map((config) => ({ ...config, files: tsFiles })),
+  {
+    files: tsFiles,
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+      globals: { ...globals.browser, ...globals.node },
+    },
+    settings: {
+      react: {
+        version: 'detect',
+      },
+      'import-x/resolver': {
+        typescript: true,
+        node: true,
+      },
+    },
+    rules: {
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-explicit-any': 'warn',
+      /* Flags the documented i18next.use() chain; typescript-eslint advises disabling this rule for TS,
+         as it re-parses dependencies (https://typescript-eslint.io/troubleshooting/typed-linting/performance) */
+      'import-x/no-named-as-default-member': 'off',
+      /* Disallow React.FC / FC in favor of direct prop typing `({ prop }: Props)` for cleaner type inference and RSC compatibility */
+      '@typescript-eslint/no-restricted-types': [
+        'error',
+        {
+          types: Object.fromEntries(
+            ['React.FC', 'FC', 'React.FunctionComponent', 'FunctionComponent'].map((type) => [
+              type,
+              { message: 'Use direct prop parameter typing instead: `const MyComponent = ({ prop }: Props) => ...`' },
+            ]),
+          ),
+        },
+      ],
+    },
+  },
+  /* Tests: Vitest's asymmetric matchers (expect.any, expect.objectContaining, ...) are typed `any` */
+  {
+    files: ['src/__tests__/**/*.{ts,tsx}'],
+    rules: { '@typescript-eslint/no-unsafe-assignment': 'off' },
+  },
   /* Server process files: console.log/error is the correct output mechanism for
      a Node.js server process — consumed by process supervisors and log aggregators. */
   {
-    files: ['src/server.js', 'src/config/**', 'src/service/**'],
+    files: ['src/server.ts', 'src/config/**', 'src/service/**'],
     rules: { 'no-console': 'off' },
   },
   /* Test files: console output is expected for test setup diagnostics. */

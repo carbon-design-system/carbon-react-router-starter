@@ -9,5 +9,6 @@ Platzhalterseite
 plex
 Stephane
 Testbarkeit
+tseslint
 vite
 unlighthouse
