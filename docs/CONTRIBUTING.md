@@ -272,7 +272,7 @@ The project aims for high test coverage. Coverage reports are generated automati
    git push origin feature/your-feature-name
    ```
 
-2. **Open a pull request** against the `main` branch of the original repository
+2. **Open a pull request** against the `main` branch of the original repository (fixes for the JavaScript v1 version go against `v1-main`)
 
 3. **Fill out the PR template** with:
    - Clear description of the changes

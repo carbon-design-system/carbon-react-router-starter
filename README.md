@@ -6,9 +6,25 @@ This project is intended as a guiding template to get you and your team started 
 
 It is intended to be helping, not dictating. If you don't know exactly what to use, feel free to take this as a starting point. You can of course swap anything in this stack with your preferred tool if you want to.
 
-## Branch: `next`
+## Versions
 
-This branch tracks work toward **v2** — a fully TypeScript implementation of the starter project. All source and test files in `src/` are written in TypeScript with strict type checking enabled.
+This branch is **v2** of the starter project, a fully TypeScript implementation with strict type checking enabled. It is the current version.
+
+**v1** is the previous JavaScript implementation. It is no longer under active feature development. Dependency updates are applied by Renovate on the [`v1-main` branch](https://github.com/carbon-design-system/carbon-react-router-starter/tree/v1-main), and there are no routine releases from it. The final v1 release is [`v1.0.3`](https://github.com/carbon-design-system/carbon-react-router-starter/releases/tag/v1.0.3).
+
+### Using v1
+
+To start a new project from the JavaScript version, point `degit` at the `v1-main` branch or at the `v1.0.3` tag:
+
+```bash
+# Latest v1, including Renovate dependency updates
+npx degit https://github.com/carbon-design-system/carbon-react-router-starter#v1-main new-folder
+
+# Fixed v1 snapshot
+npx degit https://github.com/carbon-design-system/carbon-react-router-starter#v1.0.3 new-folder
+```
+
+The rest of the steps below apply to both versions, except where they mention TypeScript.
 
 ## Get started
 
