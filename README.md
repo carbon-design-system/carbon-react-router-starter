@@ -6,12 +6,18 @@ This project is intended as a guiding template to get you and your team started 
 
 It is intended to be helping, not dictating. If you don't know exactly what to use, feel free to take this as a starting point. You can of course swap anything in this stack with your preferred tool if you want to.
 
+## Branch: `v1-main`
+
+This branch is **v1** of the starter project, written in JavaScript. It is no longer under active feature development. Dependency updates are applied by Renovate, and there are no routine releases from this branch.
+
+The current version of the starter, written in TypeScript, is on the [`main` branch](https://github.com/carbon-design-system/carbon-react-router-starter/tree/main). Use `main` for new projects unless you specifically need JavaScript.
+
 ## Get started
 
 1. Instantiate this template locally without the git history, specifying the name of the folder for the repository.
 
    ```bash
-   npx degit https://github.com/carbon-design-system/carbon-react-router-starter new-folder
+   npx degit https://github.com/carbon-design-system/carbon-react-router-starter#v1-main new-folder
    ```
 
 NOTE: In addition to starting with a clean history `degit` avoids the accidental creation of external repositories.
