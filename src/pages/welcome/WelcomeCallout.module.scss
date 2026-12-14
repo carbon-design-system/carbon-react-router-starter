@@ -1,0 +1,38 @@
+/**
+ * Copyright IBM Corp. 2026
+ *
+ * This source code is licensed under the Apache-2.0 license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/breakpoint' as *;
+
+// Block: callout
+.callout {
+  margin-block-start: $spacing-10;
+}
+
+// Block modifiers: callout
+.callout[data-variant='about'] {
+  @include breakpoint-up(md) {
+    grid-auto-rows: 1fr;
+  }
+
+  @include breakpoint-up(xlg) {
+    grid-auto-rows: initial;
+  }
+
+  row-gap: $spacing-07;
+}
+
+.callout[data-variant='features'] {
+  row-gap: $spacing-07;
+}
+
+// Element: heading
+// The heading has no styles of its own, only the spacing below when the callout has a row gap
+// reduce space between callout and first tile when row gap applies
+:where(.callout[data-variant='about'], .callout[data-variant='features']) .heading {
+  margin-block-end: calc(-1 * #{$spacing-05});
+}

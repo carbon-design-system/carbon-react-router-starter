@@ -1,5 +1,5 @@
 /**
- * Copyright IBM Corp. 2026
+ * Copyright IBM Corp. 2025, 2026
  *
  * This source code is licensed under the Apache-2.0 license found in the
  * LICENSE file in the root directory of this source tree.
@@ -40,7 +40,7 @@ export const WelcomeAboutSection = () => {
   ];
 
   return (
-    <WelcomeCallout className="cs--welcome__about" heading={t('welcome.about.heading', 'What is this about?')}>
+    <WelcomeCallout variant="about" heading={t('welcome.about.heading', 'What is this about?')}>
       {aboutItems.map((item) => (
         <WelcomeHighlightTile key={item.key} title={item.title}>
           {item.content}

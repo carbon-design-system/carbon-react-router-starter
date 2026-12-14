@@ -1,5 +1,5 @@
 /**
- * Copyright IBM Corp. 2025, 2026
+ * Copyright IBM Corp. 2026
  *
  * This source code is licensed under the Apache-2.0 license found in the
  * LICENSE file in the root directory of this source tree.
@@ -10,12 +10,12 @@
 @use '@carbon/react/scss/theme' as *;
 @use '@carbon/react/scss/breakpoint' as *;
 
-.cs--common-header {
+.header {
   padding-block-start: $spacing-05;
   margin-block-end: $spacing-05;
 }
 
-.cs--common-header__content {
+.content {
   // This CSS follow the principles of a condensed carbon grid with 2x2
   display: grid;
   grid-template-areas: 'title title' 'other other' 'image image';
@@ -32,15 +32,15 @@
   }
 }
 
-.cs--common-header__title {
+.title {
   grid-area: title;
 }
 
-.cs--common-header__other {
+.other {
   grid-area: other;
 }
 
-.cs--common-header__image-banner {
+.imageBanner {
   grid-area: image;
   display: flex;
   inline-size: 100%;
@@ -60,7 +60,7 @@
   }
 }
 
-.cs--common-header__logo {
+.logo {
   block-size: calc(4 * #{$spacing-09});
   filter: var(--cs-logo-filter);
 }
