@@ -1,5 +1,5 @@
 /**
- * Copyright IBM Corp. 2026
+ * Copyright IBM Corp. 2025, 2026
  *
  * This source code is licensed under the Apache-2.0 license found in the
  * LICENSE file in the root directory of this source tree.
@@ -8,6 +8,7 @@
 import { Column, Link, Tile, Stack, Grid } from '@carbon/react';
 import { useParams, useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import styles from './dashboard.module.scss';
 
 const DashboardURLParameters = () => {
   const { t } = useTranslation();
@@ -23,7 +24,7 @@ const DashboardURLParameters = () => {
   return (
     <Grid>
       <Column sm={4} md={8} lg={16}>
-        <Tile className="cs--dashboard__tile">
+        <Tile className={styles.tile}>
           <Stack gap={5}>
             <strong>{t('dashboard.urlParameters.title', 'URL parameters example')}</strong>
             {nameParam && (

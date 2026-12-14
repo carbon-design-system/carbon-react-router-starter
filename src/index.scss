@@ -16,17 +16,11 @@
 @use '@carbon/react/scss/colors' as *;
 @use '@carbon-labs/react-theme-settings/scss/theme-settings';
 
-/* Importing the component styles here will load them
-   before the JavaScript, which will make the page 
-   not "flashing style" - everything will be at the right
-   place from the start. In most case, avoid loading styles
-   from the JavaScript. */
-@use 'layouts/page-layout';
-@use 'pages/welcome/welcome';
-@use 'pages/dashboard/dashboard';
-@use 'components/commonHeader/commonHeader';
-@use 'components/footer/footer';
-@use 'components/profilePanel/profile-panel';
+/* Only global styles live here: vendor CSS, theming and the brand mixins.
+   Component and page styles are CSS modules (*.module.scss) imported by
+   the component that uses them. Production builds bundle all CSS into one
+   file, so it still loads before the JavaScript and the page
+   does not "flash style". */
 
 @mixin light-brand {
   --light: 'true';
