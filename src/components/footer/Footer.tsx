@@ -7,12 +7,13 @@
 
 import { AspectRatio, Column, Grid } from '@carbon/react';
 import { useTranslation } from 'react-i18next';
+import styles from './footer.module.scss';
 
 export const Footer = () => {
   const { t } = useTranslation();
 
   return (
-    <Grid as="footer" className="cs--footer">
+    <Grid as="footer" className={styles.footer}>
       <Column sm={4} md={8} lg={8}>
         <AspectRatio ratio="16x9">
           <p>{t('footer.title', 'Footer')}</p>
