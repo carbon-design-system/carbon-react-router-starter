@@ -6,6 +6,7 @@
  */
 
 import { Column, Grid, Tile } from '@carbon/react';
+import classNames from 'classnames';
 import styles from './dashboard.module.scss';
 
 interface DataVisualizationProps {
@@ -15,7 +16,7 @@ interface DataVisualizationProps {
 const DataVisualization = ({ title }: DataVisualizationProps) => {
   return (
     <Column sm={4} md={8} lg={8} xlg={8}>
-      <Tile className={styles.tile} data-variant="data">
+      <Tile className={classNames(styles.tile, styles.tileData)}>
         <strong>{title}</strong>
       </Tile>
     </Column>

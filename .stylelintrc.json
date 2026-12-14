@@ -33,6 +33,12 @@
             "resolveNestedSelectors": true,
             "message": "should be camelCase in a CSS module so that it can be read as styles.className"
           }
+        ],
+        "selector-pseudo-class-no-unknown": [
+          true,
+          {
+            "ignorePseudoClasses": ["global", "local"]
+          }
         ]
       }
     }

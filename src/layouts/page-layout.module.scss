@@ -1,5 +1,5 @@
 /**
- * Copyright IBM Corp. 2026
+ * Copyright IBM Corp. 2025, 2026
  *
  * This source code is licensed under the Apache-2.0 license found in the
  * LICENSE file in the root directory of this source tree.
@@ -82,7 +82,8 @@
 }
 
 // Block modifiers: content
-// The side nav is a Carbon component outside of this module, so it is reached through its data attribute
-[data-expanded='false'] ~ .content {
+// The side nav is a Carbon component outside of this module, so it is reached through its global classes
+/* stylelint-disable-next-line selector-class-pattern -- global classes of the side nav, not CSS module classes */
+:global(.cs--side-nav):not(:global(.cs--side-nav--expanded)) ~ .content {
   margin-inline-start: 0;
 }

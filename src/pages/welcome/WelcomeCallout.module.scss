@@ -14,7 +14,7 @@
 }
 
 // Block modifiers: callout
-.callout[data-variant='about'] {
+.calloutAbout {
   @include breakpoint-up(md) {
     grid-auto-rows: 1fr;
   }
@@ -26,13 +26,13 @@
   row-gap: $spacing-07;
 }
 
-.callout[data-variant='features'] {
+.calloutFeatures {
   row-gap: $spacing-07;
 }
 
 // Element: heading
 // The heading has no styles of its own, only the spacing below when the callout has a row gap
 // reduce space between callout and first tile when row gap applies
-:where(.callout[data-variant='about'], .callout[data-variant='features']) .heading {
+:where(.calloutAbout, .calloutFeatures) .heading {
   margin-block-end: calc(-1 * #{$spacing-05});
 }

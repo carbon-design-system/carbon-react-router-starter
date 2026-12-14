@@ -6,6 +6,7 @@
  */
 
 import { useState } from 'react';
+import classNames from 'classnames';
 import {
   Header,
   HeaderGlobalAction,
@@ -85,7 +86,7 @@ export const Nav = () => {
         </HeaderPanel>
       </Header>
       <SideNav
-        data-expanded={isSideNavExpanded}
+        className={classNames('cs--side-nav', { 'cs--side-nav--expanded': isSideNavExpanded })}
         aria-label={t('nav.sideNav.ariaLabel', 'Side navigation')}
         expanded={isSideNavExpanded}
         isPersistent={false}

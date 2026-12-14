@@ -20,7 +20,15 @@ interface WelcomeCalloutProps {
 
 export const WelcomeCallout = ({ children, className, heading, variant }: WelcomeCalloutProps) => {
   return (
-    <Section as={Grid} className={classNames(styles.callout, className)} data-variant={variant}>
+    <Section
+      as={Grid}
+      className={classNames(
+        styles.callout,
+        variant === 'about' && styles.calloutAbout,
+        variant === 'features' && styles.calloutFeatures,
+        className,
+      )}
+    >
       <Column sm={4} md={4} lg={8} xlg={4}>
         <Heading className={styles.heading}>↳ {heading}</Heading>
       </Column>

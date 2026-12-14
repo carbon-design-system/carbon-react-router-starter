@@ -8,6 +8,7 @@
 import { Column, Grid, Tile } from '@carbon/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import classNames from 'classnames';
 import styles from './dashboard.module.scss';
 
 const NumberTile = () => {
@@ -16,7 +17,7 @@ const NumberTile = () => {
 
   return (
     <Column sm={4} md={4} lg={4} xlg={4}>
-      <Tile className={styles.tile} data-variant="number">
+      <Tile className={classNames(styles.tile, styles.tileNumber)}>
         <dl>
           <dt>{t('dashboard.numberTiles.activeUsers', 'Active users')}</dt>
           <dd>{activeUsers}</dd>

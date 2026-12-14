@@ -1,5 +1,5 @@
 /**
- * Copyright IBM Corp. 2026
+ * Copyright IBM Corp. 2025, 2026
  *
  * This source code is licensed under the Apache-2.0 license found in the
  * LICENSE file in the root directory of this source tree.
@@ -22,11 +22,11 @@
    the practice shows a fixed height often works better. Choose a
    height that is a multiple of one of the spacing tokens to keep the
    vertical rhythm */
-.tile[data-variant='number'] {
+.tileNumber {
   min-block-size: calc(2 * $spacing-10);
 }
 
 /* Same as for previous declaration */
-.tile[data-variant='data'] {
+.tileData {
   min-block-size: calc(8 * $spacing-10);
 }
