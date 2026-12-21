@@ -23,6 +23,15 @@ export default defineConfig({
       namespaceResolution: 'basename',
     }),
   ],
+  build: {
+    /**
+     * Bundle all CSS (global styles and CSS modules) into one stylesheet that
+     * is linked from index.html. With code splitting the CSS for a lazy route
+     * would only be requested after its JavaScript, and because the server
+     * renders the HTML without those links the page would flash unstyled.
+     */
+    cssCodeSplit: false,
+  },
   server: {
     // Automatically find an available port if the default is in use
     strictPort: false,
