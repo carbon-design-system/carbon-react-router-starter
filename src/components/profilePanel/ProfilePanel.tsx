@@ -8,15 +8,13 @@
 import classNames from 'classnames';
 import { useState } from 'react';
 
-// The styles are imported into index.scss by default.
-// Do the same unless you have a good reason not to.
-// import './profile-panel.scss';
 import { UserAvatar } from '@carbon/ibm-products';
 import { ThemeSettings, ThemeMenuComplement, ThemeSwitcher } from '@carbon-labs/react-theme-settings';
 import { useTranslation } from 'react-i18next';
 import { getThemeSettings, setThemeSetting, setHeaderInverse } from '../../utils/theme';
 import type { ThemeSetting } from '../../utils/cookies';
 import { usePrefix } from '@carbon/react';
+import styles from './profile-panel.module.scss';
 
 interface ProfilePanelProps {
   className?: string;
@@ -51,8 +49,8 @@ export const ProfilePanel = ({ className }: ProfilePanelProps) => {
   };
 
   return (
-    <div className={classNames(className, 'cs--profile-panel')}>
-      <div className="cs--profile-user-info">
+    <div className={classNames(className, styles.panel)}>
+      <div className={styles.userInfo}>
         <UserAvatar name={userProfile.name} renderIcon="" size="lg" tooltipAlignment="bottom" />
         {/* Uses Carbon Prefix until Profile component (part of UIShell) released from @carbon/labs */}
         <div className={`${prefix}--profile-user-info__text-wrapper`}>
@@ -61,7 +59,7 @@ export const ProfilePanel = ({ className }: ProfilePanelProps) => {
         </div>
       </div>
 
-      <div className="cs--profile-settings">
+      <div>
         <ThemeSettings>
           <ThemeSwitcher onChange={handleThemeSettingChange} value={themeSettingLocal}></ThemeSwitcher>
           <ThemeMenuComplement

@@ -1,5 +1,5 @@
 /**
- * Copyright IBM Corp. 2026
+ * Copyright IBM Corp. 2025, 2026
  *
  * This source code is licensed under the Apache-2.0 license found in the
  * LICENSE file in the root directory of this source tree.
@@ -15,11 +15,8 @@ export const WelcomeFetchingSection = () => {
   const { t } = useTranslation();
 
   return (
-    <WelcomeCallout
-      className="cs--welcome__fetching"
-      heading={t('welcome.fetching.heading', 'An example of data fetching')}
-    >
-      <Column sm={4} md={4} lg={12} className="cs--welcome__dynamic-message">
+    <WelcomeCallout heading={t('welcome.fetching.heading', 'An example of data fetching')}>
+      <Column sm={4} md={4} lg={12}>
         <Stack gap={3}>
           <p>
             {t(
@@ -66,7 +63,6 @@ export const WelcomeFetchingSection = () => {
           span: 12,
           offset: 4,
         }}
-        className="cs--welcome__dynamic-message"
       >
         <Suspense>
           <PostComponent postId={1} />
