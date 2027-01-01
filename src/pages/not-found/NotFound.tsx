@@ -1,5 +1,5 @@
 /**
- * Copyright IBM Corp. 2026
+ * Copyright IBM Corp. 2025, 2026
  *
  * This source code is licensed under the Apache-2.0 license found in the
  * LICENSE file in the root directory of this source tree.
@@ -15,7 +15,7 @@ const NotFound = () => {
   const location = useLocation();
 
   return (
-    <PageLayout className="cs--not-found" fallback={<p>{t('notFound.loading', 'Loading not found page...')}</p>}>
+    <PageLayout fallback={<p>{t('notFound.loading', 'Loading not found page...')}</p>}>
       <CommonHeader
         title={t('notFound.title', 'Page not found')}
         paragraphs={[

@@ -9,6 +9,7 @@ import { Content } from '@carbon/react';
 import { Suspense, type ReactNode } from 'react';
 import { Nav } from '../components/nav/Nav';
 import classNames from 'classnames';
+import styles from './page-layout.module.scss';
 
 /**
  * PageLayout component provides a consistent layout structure for pages in the application.
@@ -31,9 +32,9 @@ interface PageLayoutProps {
 export const PageLayout = ({ children, className, fallback }: PageLayoutProps) => {
   return (
     <Suspense fallback={fallback}>
-      <div className={classNames('cs--page-layout', className)}>
+      <div className={className}>
         <Nav />
-        <Content className="cs--content cs--page-layout__content">{children}</Content>
+        <Content className={classNames('cs--content', styles.content)}>{children}</Content>
       </div>
     </Suspense>
   );

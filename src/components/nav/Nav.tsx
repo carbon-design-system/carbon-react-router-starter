@@ -6,6 +6,7 @@
  */
 
 import { useState } from 'react';
+import classNames from 'classnames';
 import {
   Header,
   HeaderGlobalAction,
@@ -19,7 +20,6 @@ import {
   SideNavItems,
   SkipToContent,
 } from '@carbon/react';
-import classNames from 'classnames';
 
 import { Search, Switcher as SwitcherIcon, UserAvatar } from '@carbon/icons-react';
 import { Link as RouterLink, useLocation } from 'react-router';
