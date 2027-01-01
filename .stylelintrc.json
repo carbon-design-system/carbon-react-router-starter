@@ -22,5 +22,19 @@
         "message": "should match Harry Roberts'' style BEM [prefix--]block[__element][--modifier]"
       }
     ]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["**/*.module.scss"],
+      "rules": {
+        "selector-class-pattern": [
+          "^[a-z][a-zA-Z0-9]*$",
+          {
+            "resolveNestedSelectors": true,
+            "message": "should be camelCase in a CSS module so that it can be read as styles.className"
+          }
+        ]
+      }
+    }
+  ]
 }

@@ -27,7 +27,8 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedIndexedAccess": true,
     "noImplicitOverride": true,
-    "noPropertyAccessFromIndexSignature": true,
+    /* Off so CSS module class names can be read as styles.className (vite/client types them as an index signature) */
+    "noPropertyAccessFromIndexSignature": false,
 
     /* Completeness */
     "skipLibCheck": true,
